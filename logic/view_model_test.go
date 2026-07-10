@@ -54,6 +54,7 @@ func TestViewModelInitWithMultiLinesInput(t *testing.T) {
 	assert.Equal(t, []string{"line 1", "line 2"}, vm.Session.Input)
 	assert.Equal(t, ScreenList, vm.CurrentScreen)
 	WaitEvent(t, flow, func(event Event) {
-		assert.Equal(t, event, ShowListEvent{Candidates: []string{"line 1", "line 2"}})
+		assert.Equal(t, event, ShowListEvent{})
+		assert.Equal(t, []string{"line 1", "line 2"}, vm.Session.Candidates)
 	})
 }

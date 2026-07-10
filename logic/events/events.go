@@ -4,9 +4,7 @@ type Event interface {
 	isEvent()
 }
 
-type ShowListEvent struct {
-	Candidates []string
-}
+type ShowListEvent struct{}
 
 func (ShowListEvent) isEvent() {}
 

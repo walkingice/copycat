@@ -35,6 +35,6 @@ func (vm *ViewModel) Init(input []string) {
 		vm.Session.Candidates = make([]string, len(input))
 		copy(vm.Session.Candidates, input)
 		vm.CurrentScreen = ScreenList
-		vm.flow <- ShowListEvent{Candidates: vm.Session.Candidates}
+		vm.flow <- ShowListEvent{}
 	}
 }
