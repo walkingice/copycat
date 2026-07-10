@@ -1,7 +1,20 @@
 package main
 
-import "fmt"
+import (
+	"copycat/input"
+	"fmt"
+	"os"
+)
 
 func main() {
-	fmt.Println("CopyCat")
+	var lines, err = input.ReadLines(os.Stdin)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	fmt.Println("CopyCat:")
+	for i, line := range lines {
+		fmt.Printf("[%d] %s\n", i, line)
+	}
 }
