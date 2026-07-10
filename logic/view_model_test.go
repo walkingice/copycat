@@ -1,6 +1,8 @@
 package logic
 
 import (
+	. "copycat/model"
+	. "copycat/utils/tests"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -9,7 +11,7 @@ import (
 func TestNewViewModel(t *testing.T) {
 	var vm = NewViewModel()
 	assert.NotNil(t, vm)
-	assert.NotNil(t, vm.session)
+	assert.NotNil(t, vm.Session)
 }
 
 func TestSubscribe(t *testing.T) {
@@ -17,4 +19,37 @@ func TestSubscribe(t *testing.T) {
 	var flow = vm.Subscribe()
 	assert.NotNil(t, flow)
 	assert.Equal(t, flow, vm.flow)
+}
+
+func TestViewModelInitWithEmptyInput(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+	vm.Init([]string{})
+
+	assert.Equal(t, []string{}, vm.Session.Input)
+	WaitEvent(t, flow, func(event Event) {
+		assert.Equal(t, event, EndEvent{Result: ""})
+	})
+}
+
+func TestViewModelInitWithSingleLineInput(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+	vm.Init([]string{"single line"})
+
+	assert.Equal(t, []string{"single line"}, vm.Session.Input)
+	WaitEvent(t, flow, func(event Event) {
+		assert.Equal(t, event, EndEvent{Result: "single line"})
+	})
+}
+
+func TestViewModelInitWithMultiLinesInput(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+	vm.Init([]string{"line 1", "line 2"})
+
+	assert.Equal(t, []string{"line 1", "line 2"}, vm.Session.Input)
+	WaitEvent(t, flow, func(event Event) {
+		assert.Equal(t, event, ShowListEvent{Candidates: []string{"line 1", "line 2"}})
+	})
 }
