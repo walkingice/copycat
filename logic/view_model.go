@@ -1,17 +1,20 @@
 package logic
 
 import (
+	. "copycat/logic/events"
+	. "copycat/logic/states"
 	. "copycat/model"
 )
 
 type ViewModel struct {
-	Session *SelectSession
-	flow    chan Event
+	Session       *SelectSession
+	CurrentScreen Screen
+	flow          chan Event
 }
 
 func NewViewModel() *ViewModel {
 	var session = new(SelectSession)
-	return new(ViewModel{Session: session})
+	return new(ViewModel{Session: session, CurrentScreen: ScreenNone})
 }
 
 func (vm *ViewModel) Subscribe() chan Event {
@@ -31,6 +34,7 @@ func (vm *ViewModel) Init(input []string) {
 	} else {
 		vm.Session.Candidates = make([]string, len(input))
 		copy(vm.Session.Candidates, input)
+		vm.CurrentScreen = ScreenList
 		vm.flow <- ShowListEvent{Candidates: vm.Session.Candidates}
 	}
 }

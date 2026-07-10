@@ -1,7 +1,7 @@
 package tests
 
 import (
-	. "copycat/model"
+	. "copycat/logic/events"
 	"testing"
 	"time"
 )
