@@ -121,3 +121,31 @@ func TestViewModelSkipOtherKeys(t *testing.T) {
 
 	assert.NotNil(t, nextEvent)
 }
+
+func TestViewModelSelectedLine(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+	vm.Init([]string{"line 1", "line 2", "line 3"})
+	// skip first event
+	assert.NotNil(t, <-flow)
+
+	vm.Select(1)
+
+	WaitEvent(t, flow, func(event Event) {
+		assert.Equal(t, event, EndEvent{Result: "line 2"})
+	})
+}
+
+func TestViewModelSelectedLineOutOfBounds(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+	vm.Init([]string{"line 1", "line 2", "line 3"})
+	// skip first event
+	assert.NotNil(t, <-flow)
+
+	vm.Select(-1)
+
+	WaitEvent(t, flow, func(event Event) {
+		assert.Equal(t, event, EndEvent{Result: ""})
+	})
+}

@@ -41,6 +41,15 @@ func (vm *ViewModel) Init(input []string) {
 	}
 }
 
+func (vm *ViewModel) Select(index int) {
+	if index < 0 || index >= len(vm.Session.Candidates) {
+		vm.flow <- EndEvent{Result: ""}
+		return
+	}
+	var line = vm.Session.Candidates[index]
+	vm.flow <- EndEvent{Result: line}
+}
+
 func (vm *ViewModel) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 	if isEsc(event) {
 		if vm.CurrentScreen == ScreenQuery {

@@ -3,6 +3,7 @@ package container
 import (
 	"copycat/logic"
 	"copycat/logic/events"
+	"fmt"
 
 	"copycat/views/dialog"
 	"copycat/views/list"
@@ -51,8 +52,8 @@ func (main *MainScreen) InitViews(app *tview.Application) {
 }
 
 func (main *MainScreen) SubscribeEvents(app *tview.Application) {
-	for ev := range main.eventFlow {
-		switch ev.(type) {
+	for current := range main.eventFlow {
+		switch ev := current.(type) {
 		case events.ShowListEvent:
 			main.page.HidePage(dialogKey)
 			// TODO: regenerate lines from Candidates
@@ -62,6 +63,7 @@ func (main *MainScreen) SubscribeEvents(app *tview.Application) {
 			main.page.ShowPage(dialogKey)
 		case events.EndEvent:
 			app.Stop()
+			fmt.Println(ev.Result)
 		}
 	}
 }
