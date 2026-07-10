@@ -4,6 +4,8 @@ import (
 	. "copycat/logic/events"
 	. "copycat/logic/states"
 	. "copycat/model"
+
+	"github.com/gdamore/tcell/v2"
 )
 
 type ViewModel struct {
@@ -37,4 +39,32 @@ func (vm *ViewModel) Init(input []string) {
 		vm.CurrentScreen = ScreenList
 		vm.flow <- ShowListEvent{}
 	}
+}
+
+func (vm *ViewModel) HandleKey(event *tcell.EventKey) *tcell.EventKey {
+	if isEsc(event) {
+		if vm.CurrentScreen == ScreenQuery {
+			vm.CurrentScreen = ScreenList
+			vm.flow <- ShowListEvent{}
+		} else {
+			vm.CurrentScreen = ScreenNone
+			vm.flow <- EndEvent{Result: ""}
+		}
+		return nil
+	} else if isSlash(event) {
+		if vm.CurrentScreen == ScreenList {
+			vm.CurrentScreen = ScreenQuery
+			vm.flow <- ShowQueryEvent{}
+			return nil
+		}
+	}
+	return event
+}
+
+func isEsc(event *tcell.EventKey) bool {
+	return event.Key() == tcell.KeyEsc
+}
+
+func isSlash(event *tcell.EventKey) bool {
+	return event.Key() == tcell.KeyRune && event.Rune() == '/'
 }
