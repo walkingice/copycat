@@ -2,8 +2,11 @@ package main
 
 import (
 	"copycat/input"
+	"copycat/views/container"
 	"fmt"
 	"os"
+
+	"github.com/rivo/tview"
 )
 
 func main() {
@@ -13,8 +16,7 @@ func main() {
 		return
 	}
 
-	fmt.Println("CopyCat:")
-	for i, line := range lines {
-		fmt.Printf("[%d] %s\n", i, line)
-	}
+	var app = tview.NewApplication()
+	container.InitMainScreen(app, lines)
+	app.Run()
 }
