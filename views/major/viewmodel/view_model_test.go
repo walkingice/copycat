@@ -82,3 +82,72 @@ func TestViewModelSelectedLineOutOfBounds(t *testing.T) {
 		assert.Equal(t, event, EndEvent{Result: ""})
 	})
 }
+
+func TestViewModelUpdateFilterStrings(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+
+	assert.Equal(t, []string{}, vm.Session.Filter)
+
+	vm.ShowList("")
+	assert.Equal(t, []string{}, vm.Session.Filter)
+	assert.NotNil(t, <-flow)
+
+	vm.ShowList("foo")
+	assert.Equal(t, []string{"foo"}, vm.Session.Filter)
+	assert.NotNil(t, <-flow)
+
+	vm.ShowList("Foo")
+	assert.Equal(t, []string{"foo"}, vm.Session.Filter)
+	assert.NotNil(t, <-flow)
+
+	vm.ShowList("foo Bar")
+	assert.Equal(t, []string{"foo", "bar"}, vm.Session.Filter)
+	assert.NotNil(t, <-flow)
+}
+func TestViewModelUpdateCandidates(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+	vm.Init([]string{
+		"line 1 Foo",
+		"line 2 Bar",
+		"line 3 Bar foo",
+		"line 4",
+	})
+	// skip first event
+	assert.NotNil(t, <-flow)
+
+	vm.ShowList("")
+	assert.Equal(t, []string{
+		"line 1 Foo",
+		"line 2 Bar",
+		"line 3 Bar foo",
+		"line 4",
+	}, vm.Session.Candidates)
+	assert.NotNil(t, <-flow)
+
+	vm.ShowList("foo")
+	assert.Equal(t, []string{
+		"line 1 Foo",
+		"line 3 Bar foo",
+	}, vm.Session.Candidates)
+	assert.NotNil(t, <-flow)
+
+	vm.ShowList("baR")
+	assert.Equal(t, []string{
+		"line 2 Bar",
+		"line 3 Bar foo",
+	}, vm.Session.Candidates)
+	assert.NotNil(t, <-flow)
+
+	vm.ShowList("foo bar")
+	assert.Equal(t, []string{
+		"line 3 Bar foo",
+	}, vm.Session.Candidates)
+	assert.NotNil(t, <-flow)
+
+	vm.ShowList("oops")
+	assert.Equal(t, []string{}, vm.Session.Candidates)
+	assert.NotNil(t, <-flow)
+
+}

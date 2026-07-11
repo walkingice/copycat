@@ -52,5 +52,32 @@ func (vm *ViewModel) Select(index int) {
 }
 
 func (vm *ViewModel) ShowList(query string) {
+
+	lowerQuery := strings.ToLower(query)
+	vm.Session.Filter = strings.Fields(lowerQuery)
+	vm.Session.Candidates = filterStrings(vm.Session.Input, vm.Session.Filter)
+
 	vm.Flow <- ShowListEvent{}
+}
+
+func filterStrings(input []string, lowerFilters []string) []string {
+	var result = make([]string, 0)
+
+	for _, item := range input {
+		itemLower := strings.ToLower(item)
+		matchAll := true
+
+		for _, f := range lowerFilters {
+			if !strings.Contains(itemLower, f) {
+				matchAll = false
+				break // this line is not qualified if one missed
+			}
+		}
+
+		if matchAll {
+			result = append(result, item)
+		}
+	}
+
+	return result
 }
