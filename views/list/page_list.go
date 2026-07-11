@@ -1,11 +1,10 @@
 package list
 
 import (
-	Major "copycat/views/major/viewmodel"
-	"fmt"
-
 	. "copycat/utils/keys"
 	. "copycat/views/major/events"
+	Major "copycat/views/major/viewmodel"
+	"fmt"
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
@@ -17,9 +16,9 @@ type Page struct {
 }
 
 func BuildList(mainVM *Major.ViewModel) *Page {
-	var list = initView(mainVM.Session.Candidates)
-
+	var list = initView()
 	var page = new(Page{View: list, ViewModel: mainVM})
+	page.renderList()
 
 	list.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
 		return page.HandleKey(event)
@@ -28,15 +27,25 @@ func BuildList(mainVM *Major.ViewModel) *Page {
 	return page
 }
 
-func initView(lines []string) *tview.List {
+func initView() *tview.List {
 	var list = tview.NewList().ShowSecondaryText(false)
 	list.SetWrapAround(false)
-	for i, line := range lines {
-		var formattedLine = fmt.Sprintf("[red][%d][-] %s", i, line)
-		list.AddItem(formattedLine, "", 0, nil)
-	}
 
 	return list
+}
+
+func (page *Page) RefreshList() {
+	page.View.Clear()
+	page.renderList()
+}
+
+func (page *Page) renderList() {
+	var lines = page.ViewModel.Session.Candidates
+	for i, line := range lines {
+		var formattedLine = fmt.Sprintf("[red][%d][-] %s", i, line)
+		page.View.AddItem(formattedLine, "", 0, nil)
+	}
+
 }
 
 func (page *Page) HandleKey(event *tcell.EventKey) *tcell.EventKey {

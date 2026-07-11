@@ -1,6 +1,7 @@
 package major
 
 import (
+	PageList "copycat/views/list"
 	"copycat/views/major/events"
 	. "copycat/views/major/viewmodel"
 	"fmt"
@@ -17,7 +18,8 @@ const dialogKey = "query_dialog"
 type MainScreen struct {
 	viewModel *ViewModel
 	eventFlow chan events.Event
-	page      *tview.Pages
+	pageList  *PageList.Page
+	pages     *tview.Pages
 }
 
 func InitMainScreen(app *tview.Application, input []string) *MainScreen {
@@ -42,7 +44,8 @@ func (main *MainScreen) InitViews(app *tview.Application) {
 	pages.AddPage(listKey, list.View, true, true)
 	pages.AddPage(dialogKey, dialog.Grid, true, false)
 
-	main.page = pages
+	main.pages = pages
+	main.pageList = list
 	app.SetRoot(pages, true)
 }
 
@@ -50,15 +53,15 @@ func (main *MainScreen) SubscribeEvents(app *tview.Application) {
 	for current := range main.eventFlow {
 		switch ev := current.(type) {
 		case events.ShowListEvent:
-			main.page.HidePage(dialogKey)
-			// TODO: regenerate lines from Candidates
-			main.page.ShowPage(listKey)
-			var _, item = main.page.GetFrontPage()
+			main.pageList.RefreshList()
+			main.pages.HidePage(dialogKey)
+			main.pages.ShowPage(listKey)
+			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
 		case events.ShowQueryEvent:
-			main.page.HidePage(listKey)
-			main.page.ShowPage(dialogKey)
-			var _, item = main.page.GetFrontPage()
+			main.pages.HidePage(listKey)
+			main.pages.ShowPage(dialogKey)
+			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
 		case events.EndEvent:
 			app.Stop()
