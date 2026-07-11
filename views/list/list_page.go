@@ -8,7 +8,11 @@ import (
 	"github.com/rivo/tview"
 )
 
-func BuildList(viewModel *logic.ViewModel) tview.Primitive {
+type Page struct {
+	View *tview.List
+}
+
+func BuildList(viewModel *logic.ViewModel) *Page {
 	var list = tview.NewList().ShowSecondaryText(false)
 	list.SetWrapAround(false)
 	for i, line := range viewModel.Session.Candidates {
@@ -26,5 +30,7 @@ func BuildList(viewModel *logic.ViewModel) tview.Primitive {
 		return event
 	})
 
-	return list
+	var page = new(Page{View: list})
+
+	return page
 }

@@ -40,8 +40,8 @@ func (main *MainScreen) InitViews(app *tview.Application) {
 	var dialog = dialog.BuildQueryDialog()
 
 	var pages = tview.NewPages()
-	pages.AddPage(listKey, list, true, true)
-	pages.AddPage(dialogKey, dialog, true, false)
+	pages.AddPage(listKey, list.View, true, true)
+	pages.AddPage(dialogKey, dialog.View, true, false)
 
 	pages.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
 		return main.viewModel.HandleKey(event)
