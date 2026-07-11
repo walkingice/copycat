@@ -3,6 +3,7 @@ package viewmodel
 import (
 	. "copycat/model"
 	. "copycat/views/major/events"
+	"strings"
 )
 
 type ViewModel struct {
@@ -11,7 +12,12 @@ type ViewModel struct {
 }
 
 func NewViewModel() *ViewModel {
-	var session = new(SelectSession)
+	var session = new(SelectSession{
+		Input:          []string{},
+		Filter:         []string{},
+		Candidates:     []string{},
+		SelectedResult: "",
+	})
 	return new(ViewModel{Session: session})
 }
 
