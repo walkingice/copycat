@@ -2,6 +2,7 @@ package viewmodel
 
 import (
 	. "copycat/model"
+	. "copycat/utils/keys"
 	. "copycat/views/container/events"
 	. "copycat/views/container/states"
 
@@ -51,7 +52,7 @@ func (vm *ViewModel) Select(index int) {
 }
 
 func (vm *ViewModel) HandleKey(event *tcell.EventKey) *tcell.EventKey {
-	if isEsc(event) {
+	if IsEsc(event) {
 		if vm.CurrentScreen == ScreenQuery {
 			vm.CurrentScreen = ScreenList
 			vm.flow <- ShowListEvent{}
@@ -60,7 +61,7 @@ func (vm *ViewModel) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 			vm.flow <- EndEvent{Result: ""}
 		}
 		return nil
-	} else if isSlash(event) {
+	} else if IsSlash(event) {
 		if vm.CurrentScreen == ScreenList {
 			vm.CurrentScreen = ScreenQuery
 			vm.flow <- ShowQueryEvent{}
@@ -68,12 +69,4 @@ func (vm *ViewModel) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 		}
 	}
 	return event
-}
-
-func isEsc(event *tcell.EventKey) bool {
-	return event.Key() == tcell.KeyEsc
-}
-
-func isSlash(event *tcell.EventKey) bool {
-	return event.Key() == tcell.KeyRune && event.Rune() == '/'
 }
