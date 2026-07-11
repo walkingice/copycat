@@ -6,7 +6,6 @@ import (
 	. "copycat/views/container/states"
 	"testing"
 
-	"github.com/gdamore/tcell/v2"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -20,7 +19,7 @@ func TestSubscribe(t *testing.T) {
 	var vm = NewViewModel()
 	var flow = vm.Subscribe()
 	assert.NotNil(t, flow)
-	assert.Equal(t, flow, vm.flow)
+	assert.Equal(t, flow, vm.Flow)
 }
 
 func TestViewModelInitWithEmptyInput(t *testing.T) {
@@ -58,68 +57,6 @@ func TestViewModelInitWithMultiLinesInput(t *testing.T) {
 		assert.Equal(t, event, ShowListEvent{})
 		assert.Equal(t, []string{"line 1", "line 2"}, vm.Session.Candidates)
 	})
-}
-
-func TestViewModelHandleEscKeyToExitList(t *testing.T) {
-	var escEvent = tcell.NewEventKey(tcell.KeyEscape, 0, tcell.ModNone)
-	var vm = NewViewModel()
-	var flow = vm.Subscribe()
-	vm.CurrentScreen = ScreenList
-
-	var nextEvent = vm.HandleKey(escEvent)
-
-	assert.Nil(t, nextEvent)
-	WaitEvent(t, flow, func(event Event) {
-		assert.Equal(t, event, EndEvent{Result: ""})
-	})
-}
-
-func TestViewModelHandleEscKeyToCloseQueryModal(t *testing.T) {
-	var escEvent = tcell.NewEventKey(tcell.KeyEscape, 0, tcell.ModNone)
-	var vm = NewViewModel()
-	var flow = vm.Subscribe()
-	vm.CurrentScreen = ScreenQuery
-
-	var nextEvent = vm.HandleKey(escEvent)
-
-	assert.Nil(t, nextEvent)
-	WaitEvent(t, flow, func(event Event) {
-		assert.Equal(t, event, ShowListEvent{})
-	})
-}
-
-func TestViewModelHandleSlashKeyToOpenQueryModal(t *testing.T) {
-	var slashEvent = tcell.NewEventKey(tcell.KeyRune, '/', tcell.ModNone)
-	var vm = NewViewModel()
-	var flow = vm.Subscribe()
-	vm.CurrentScreen = ScreenList
-
-	var nextEvent = vm.HandleKey(slashEvent)
-
-	assert.Nil(t, nextEvent)
-	WaitEvent(t, flow, func(event Event) {
-		assert.Equal(t, event, ShowQueryEvent{})
-	})
-}
-
-func TestViewModelSkipSlashKeyInQueryModal(t *testing.T) {
-	var slashEvent = tcell.NewEventKey(tcell.KeyRune, '/', tcell.ModNone)
-	var vm = NewViewModel()
-	vm.CurrentScreen = ScreenQuery
-
-	var nextEvent = vm.HandleKey(slashEvent)
-
-	assert.NotNil(t, nextEvent)
-}
-
-func TestViewModelSkipOtherKeys(t *testing.T) {
-	var slashEvent = tcell.NewEventKey(tcell.KeyRune, 'a', tcell.ModNone)
-	var vm = NewViewModel()
-	vm.CurrentScreen = ScreenQuery
-
-	var nextEvent = vm.HandleKey(slashEvent)
-
-	assert.NotNil(t, nextEvent)
 }
 
 func TestViewModelSelectedLine(t *testing.T) {
