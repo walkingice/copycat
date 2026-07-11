@@ -1,20 +1,17 @@
 package tests
 
 import (
-	Major "copycat/views/major/events"
 	"testing"
 	"time"
 )
 
-func WaitEvent[T any](t *testing.T, flow <-chan Major.Event, assertFn func(event T)) {
+func WaitEvent[T any](t *testing.T, flow <-chan T, assertFn func(event T)) {
 	t.Helper() // Marks this function as a helper so error line numbers point to the caller.
 
 	select {
-	case rawEvent := <-flow:
-		// Try to assert the internal 'any' type to the expected type T.
-		event, ok := rawEvent.(T)
+	case event, ok := <-flow:
 		if !ok {
-			t.Fatalf("expected type %T, but got: %T (%v)", *new(T), rawEvent, rawEvent)
+			t.Fatal("flow channel was closed")
 		}
 		// Execute test assertions.
 		assertFn(event)
