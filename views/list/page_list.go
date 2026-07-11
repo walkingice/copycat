@@ -50,7 +50,11 @@ func (page *Page) renderList() {
 
 func (page *Page) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 	if IsEsc(event) {
-		page.ViewModel.Flow <- EndEvent{Result: ""}
+		if len(page.ViewModel.Session.Filter) != 0 {
+			page.ViewModel.ShowList("")
+		} else {
+			page.ViewModel.Flow <- EndEvent{Result: ""}
+		}
 		return nil
 	} else if IsSlash(event) {
 		page.ViewModel.Flow <- ShowQueryEvent{}
