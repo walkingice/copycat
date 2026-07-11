@@ -54,6 +54,11 @@ func (page *Page) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 	return event
 }
 
+func (page *Page) ClearInput() {
+	var input = page.getInputField()
+	input.SetText("")
+}
+
 func (page *Page) getInputField() *tview.InputField {
 	var form = page.Form.GetFormItemByLabel(inputLabel)
 	return form.(*tview.InputField)

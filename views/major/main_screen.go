@@ -1,6 +1,7 @@
 package major
 
 import (
+	PageDialog "copycat/views/dialog"
 	PageList "copycat/views/list"
 	"copycat/views/major/events"
 	. "copycat/views/major/viewmodel"
@@ -16,10 +17,11 @@ const listKey = "list"
 const dialogKey = "query_dialog"
 
 type MainScreen struct {
-	viewModel *ViewModel
-	eventFlow chan events.Event
-	pageList  *PageList.Page
-	pages     *tview.Pages
+	viewModel  *ViewModel
+	eventFlow  chan events.Event
+	pageList   *PageList.Page
+	pageDialog *PageDialog.Page
+	pages      *tview.Pages
 }
 
 func InitMainScreen(app *tview.Application, input []string) *MainScreen {
@@ -46,6 +48,7 @@ func (main *MainScreen) InitViews(app *tview.Application) {
 
 	main.pages = pages
 	main.pageList = list
+	main.pageDialog = dialog
 	app.SetRoot(pages, true)
 }
 
@@ -58,6 +61,7 @@ func (main *MainScreen) SubscribeEvents(app *tview.Application) {
 			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
 		case events.ShowQueryEvent:
+			main.pageDialog.ClearInput()
 			main.pages.ShowPage(dialogKey)
 			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
