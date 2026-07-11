@@ -46,6 +46,10 @@ func (page *Page) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 			page.ViewModel.ShowList("")
 		}
 		return nil
+	} else if IsEnter(event) {
+		var input = page.getInputField()
+		page.ViewModel.ShowList(input.GetText())
+		return nil
 	}
 	return event
 }
