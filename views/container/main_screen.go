@@ -1,8 +1,8 @@
 package container
 
 import (
-	"copycat/logic"
-	"copycat/logic/events"
+	"copycat/views/container/events"
+	. "copycat/views/container/viewmodel"
 	"fmt"
 
 	"copycat/views/dialog"
@@ -16,7 +16,7 @@ const listKey = "list"
 const dialogKey = "query_dialog"
 
 type MainScreen struct {
-	viewModel *logic.ViewModel
+	viewModel *ViewModel
 	eventFlow chan events.Event
 	page      *tview.Pages
 }
@@ -24,7 +24,7 @@ type MainScreen struct {
 func InitMainScreen(app *tview.Application, input []string) *MainScreen {
 	var screen = MainScreen{}
 
-	screen.viewModel = logic.NewViewModel()
+	screen.viewModel = NewViewModel()
 	screen.eventFlow = screen.viewModel.Subscribe()
 
 	screen.viewModel.Init(input)

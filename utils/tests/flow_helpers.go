@@ -1,7 +1,7 @@
 package tests
 
 import (
-	. "copycat/logic/events"
+	. "copycat/views/container/events"
 	"testing"
 	"time"
 )

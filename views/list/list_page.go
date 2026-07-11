@@ -1,7 +1,7 @@
 package list
 
 import (
-	"copycat/logic"
+	. "copycat/views/container/viewmodel"
 	"fmt"
 
 	"github.com/gdamore/tcell/v2"
@@ -12,7 +12,7 @@ type Page struct {
 	View *tview.List
 }
 
-func BuildList(viewModel *logic.ViewModel) *Page {
+func BuildList(viewModel *ViewModel) *Page {
 	var list = tview.NewList().ShowSecondaryText(false)
 	list.SetWrapAround(false)
 	for i, line := range viewModel.Session.Candidates {

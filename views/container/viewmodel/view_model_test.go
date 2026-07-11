@@ -1,9 +1,9 @@
-package logic
+package viewmodel
 
 import (
-	. "copycat/logic/events"
-	. "copycat/logic/states"
 	. "copycat/utils/tests"
+	. "copycat/views/container/events"
+	. "copycat/views/container/states"
 	"testing"
 
 	"github.com/gdamore/tcell/v2"
