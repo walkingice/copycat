@@ -1,8 +1,8 @@
-package container
+package major
 
 import (
-	"copycat/views/container/events"
-	. "copycat/views/container/viewmodel"
+	"copycat/views/major/events"
+	. "copycat/views/major/viewmodel"
 	"fmt"
 
 	"copycat/views/dialog"

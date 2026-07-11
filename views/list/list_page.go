@@ -1,8 +1,8 @@
 package list
 
 import (
-	Main "copycat/views/container/viewmodel"
 	Mine "copycat/views/list/viewmodel"
+	Major "copycat/views/major/viewmodel"
 	"fmt"
 
 	"github.com/gdamore/tcell/v2"
@@ -14,7 +14,7 @@ type Page struct {
 	ViewModel *Mine.ViewModel
 }
 
-func BuildList(mainVM *Main.ViewModel) *Page {
+func BuildList(mainVM *Major.ViewModel) *Page {
 	var mineVM = Mine.NewViewModel(mainVM.Flow)
 	var list = tview.NewList().ShowSecondaryText(false)
 	list.SetWrapAround(false)

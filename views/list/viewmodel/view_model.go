@@ -2,7 +2,7 @@ package viewmodel
 
 import (
 	. "copycat/utils/keys"
-	. "copycat/views/container/events"
+	. "copycat/views/major/events"
 
 	"github.com/gdamore/tcell/v2"
 )

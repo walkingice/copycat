@@ -2,8 +2,8 @@ package viewmodel
 
 import (
 	. "copycat/utils/tests"
-	. "copycat/views/container/events"
-	. "copycat/views/container/states"
+	. "copycat/views/major/events"
+	. "copycat/views/major/states"
 	"testing"
 
 	"github.com/stretchr/testify/assert"

@@ -1,12 +1,12 @@
 package tests
 
 import (
-	. "copycat/views/container/events"
+	Major "copycat/views/major/events"
 	"testing"
 	"time"
 )
 
-func WaitEvent[T any](t *testing.T, flow <-chan Event, assertFn func(event T)) {
+func WaitEvent[T any](t *testing.T, flow <-chan Major.Event, assertFn func(event T)) {
 	t.Helper() // Marks this function as a helper so error line numbers point to the caller.
 
 	select {

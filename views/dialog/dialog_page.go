@@ -1,8 +1,8 @@
 package dialog
 
 import (
-	Main "copycat/views/container/viewmodel"
 	Mine "copycat/views/dialog/viewmodel"
+	Major "copycat/views/major/viewmodel"
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
@@ -13,7 +13,7 @@ type Page struct {
 	ViewModel *Mine.ViewModel
 }
 
-func BuildQueryDialog(mainVM *Main.ViewModel) *Page {
+func BuildQueryDialog(mainVM *Major.ViewModel) *Page {
 	var mineVM = Mine.NewViewModel(mainVM.Flow)
 	var form = tview.NewForm()
 	form.AddInputField("Keyboard", "", 0, nil, nil).

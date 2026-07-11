@@ -2,8 +2,8 @@ package viewmodel
 
 import (
 	. "copycat/model"
-	. "copycat/views/container/events"
-	. "copycat/views/container/states"
+	. "copycat/views/major/events"
+	. "copycat/views/major/states"
 )
 
 type ViewModel struct {

@@ -2,7 +2,7 @@ package main
 
 import (
 	"copycat/input"
-	"copycat/views/container"
+	"copycat/views/major"
 	"fmt"
 	"os"
 
@@ -17,6 +17,6 @@ func main() {
 	}
 
 	var app = tview.NewApplication()
-	container.InitMainScreen(app, lines)
+	major.InitMainScreen(app, lines)
 	app.Run()
 }
