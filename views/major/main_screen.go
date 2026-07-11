@@ -55,11 +55,9 @@ func (main *MainScreen) SubscribeEvents(app *tview.Application) {
 		case events.ShowListEvent:
 			main.pageList.RefreshList()
 			main.pages.HidePage(dialogKey)
-			main.pages.ShowPage(listKey)
 			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
 		case events.ShowQueryEvent:
-			main.pages.HidePage(listKey)
 			main.pages.ShowPage(dialogKey)
 			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
