@@ -40,7 +40,7 @@ func (main *MainScreen) InitViews(app *tview.Application) {
 
 	var pages = tview.NewPages()
 	pages.AddPage(listKey, list.View, true, true)
-	pages.AddPage(dialogKey, dialog.View, true, false)
+	pages.AddPage(dialogKey, dialog.Grid, true, false)
 
 	main.page = pages
 	app.SetRoot(pages, true)

@@ -44,3 +44,7 @@ func (vm *ViewModel) Select(index int) {
 	var line = vm.Session.Candidates[index]
 	vm.Flow <- EndEvent{Result: line}
 }
+
+func (vm *ViewModel) ShowList(query string) {
+	vm.Flow <- ShowListEvent{}
+}
