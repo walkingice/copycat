@@ -3,18 +3,16 @@ package viewmodel
 import (
 	. "copycat/model"
 	. "copycat/views/major/events"
-	. "copycat/views/major/states"
 )
 
 type ViewModel struct {
-	Session       *SelectSession
-	CurrentScreen Screen
-	Flow          chan Event
+	Session *SelectSession
+	Flow    chan Event
 }
 
 func NewViewModel() *ViewModel {
 	var session = new(SelectSession)
-	return new(ViewModel{Session: session, CurrentScreen: ScreenNone})
+	return new(ViewModel{Session: session})
 }
 
 func (vm *ViewModel) Subscribe() chan Event {
@@ -34,7 +32,6 @@ func (vm *ViewModel) Init(input []string) {
 	} else {
 		vm.Session.Candidates = make([]string, len(input))
 		copy(vm.Session.Candidates, input)
-		vm.CurrentScreen = ScreenList
 		vm.Flow <- ShowListEvent{}
 	}
 }
