@@ -40,6 +40,7 @@ func BuildList(mainVM *Major.ViewModel) *Page {
 func initView() *tview.List {
 	var list = tview.NewList().ShowSecondaryText(false)
 	list.SetWrapAround(false)
+	list.SetBorder(true)
 
 	return list
 }
@@ -53,6 +54,36 @@ func (page *Page) RefreshList() {
 	page.renderList()
 }
 
+func (page *Page) SubscribeEvents() {
+	for current := range page.eventFlow {
+		switch current.(type) {
+		case events.ShowListEvent:
+			page.renderTitle()
+			page.majorVM.ShowList("")
+		case events.ShowQueryDialogEvent:
+			page.renderTitle()
+			page.majorVM.ShowQueryDialog()
+		case events.ApplyResultEvent:
+			page.majorVM.ApplyResult("")
+		case events.SelectCurrentRowEvent:
+			var index = page.view.GetCurrentItem()
+			page.majorVM.Select(index)
+		case events.UpdateCursorEvent:
+			page.renderTitle()
+			page.moveCursor()
+		}
+	}
+}
+
+func (page *Page) renderTitle() {
+	var current = page.majorVM.Session.CursorMover
+	if current == -1 {
+		page.view.SetTitle("")
+	} else {
+		page.view.SetTitle(fmt.Sprintf(" [red][%d][-] ", current))
+	}
+}
+
 func (page *Page) renderList() {
 	var lines = page.majorVM.Session.Candidates
 	for i, line := range lines {
@@ -62,18 +93,9 @@ func (page *Page) renderList() {
 
 }
 
-func (page *Page) SubscribeEvents() {
-	for current := range page.eventFlow {
-		switch current.(type) {
-		case events.ShowListEvent:
-			page.majorVM.ShowList("")
-		case events.ShowQueryDialogEvent:
-			page.majorVM.ShowQueryDialog()
-		case events.ApplyResultEvent:
-			page.majorVM.ApplyResult("")
-		case events.SelectCurrentRowEvent:
-			var index = page.view.GetCurrentItem()
-			page.majorVM.Select(index)
-		}
+func (page *Page) moveCursor() {
+	var current = page.majorVM.Session.CursorMover
+	if current != -1 {
+		page.view.SetCurrentItem(current)
 	}
 }
