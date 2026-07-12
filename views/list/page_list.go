@@ -2,7 +2,6 @@ package list
 
 import (
 	. "copycat/utils/keys"
-	. "copycat/views/major/events"
 	Major "copycat/views/major/viewmodel"
 	"fmt"
 
@@ -57,11 +56,11 @@ func (page *Page) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 		if len(page.majorVM.Session.Filter) != 0 {
 			page.majorVM.ShowList("")
 		} else {
-			page.majorVM.Flow <- EndEvent{Result: ""}
+			page.majorVM.ApplyResult("")
 		}
 		return nil
 	} else if IsSlash(event) {
-		page.majorVM.Flow <- ShowQueryEvent{}
+		page.majorVM.ShowQueryDialog()
 		return nil
 	} else if IsEnter(event) {
 		var index = page.view.GetCurrentItem()

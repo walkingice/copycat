@@ -18,7 +18,7 @@ func TestSubscribe(t *testing.T) {
 	var vm = NewViewModel()
 	var flow = vm.Subscribe()
 	assert.NotNil(t, flow)
-	assert.Equal(t, flow, vm.Flow)
+	assert.Equal(t, flow, vm.flow)
 }
 
 func TestViewModelInitWithEmptyInput(t *testing.T) {
@@ -83,6 +83,28 @@ func TestViewModelSelectedLineOutOfBounds(t *testing.T) {
 	})
 }
 
+func TestViewModelShowList(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+
+	vm.ShowList("")
+
+	WaitEvent(t, flow, func(event Event) {
+		assert.Equal(t, event, ShowListEvent{})
+	})
+}
+
+func TestViewModelShowQuery(t *testing.T) {
+	var vm = NewViewModel()
+	var flow = vm.Subscribe()
+
+	vm.ShowQueryDialog()
+
+	WaitEvent(t, flow, func(event Event) {
+		assert.Equal(t, event, ShowQueryEvent{})
+	})
+}
+
 func TestViewModelUpdateFilterStrings(t *testing.T) {
 	var vm = NewViewModel()
 	var flow = vm.Subscribe()
@@ -105,6 +127,7 @@ func TestViewModelUpdateFilterStrings(t *testing.T) {
 	assert.Equal(t, []string{"foo", "bar"}, vm.Session.Filter)
 	assert.NotNil(t, <-flow)
 }
+
 func TestViewModelUpdateCandidates(t *testing.T) {
 	var vm = NewViewModel()
 	var flow = vm.Subscribe()
