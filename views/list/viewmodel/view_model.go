@@ -64,6 +64,8 @@ func (vm *ViewModel) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 			vm.flow <- ListEvents.UpdateCursorEvent{}
 		}
 		return nil
+	} else if event.Key() == tcell.KeyRune && event.Rune() == 'q' {
+		vm.flow <- ListEvents.ApplyResultEvent{}
 	}
 
 	return applyVimHack(event)
