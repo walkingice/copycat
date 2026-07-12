@@ -1,14 +1,13 @@
 package major
 
 import (
+	OS "copycat/utils/os"
+	"copycat/views/dialog"
 	PageDialog "copycat/views/dialog"
+	"copycat/views/list"
 	PageList "copycat/views/list"
 	"copycat/views/major/events"
 	. "copycat/views/major/viewmodel"
-	"fmt"
-
-	"copycat/views/dialog"
-	"copycat/views/list"
 
 	"github.com/rivo/tview"
 )
@@ -66,8 +65,13 @@ func (main *MainScreen) SubscribeEvents(app *tview.Application) {
 			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
 		case events.EndEvent:
+			if len(ev.Result) > 0 {
+				var err = OS.CopyToClipboard(ev.Result)
+				if err != nil {
+					panic(err)
+				}
+			}
 			app.Stop()
-			fmt.Println(ev.Result)
 		}
 	}
 }
