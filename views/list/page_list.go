@@ -5,6 +5,7 @@ import (
 	Mine "copycat/views/list/viewmodel"
 	Major "copycat/views/major/viewmodel"
 	"fmt"
+	"regexp"
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
@@ -87,7 +88,18 @@ func (page *Page) renderTitle() {
 func (page *Page) renderList() {
 	var lines = page.majorVM.Session.Candidates
 	for i, line := range lines {
-		var formattedLine = fmt.Sprintf("[red][%d][-] %s", i, line)
+		for _, word := range page.majorVM.Session.Filter {
+			if word == "" {
+				continue
+			}
+			re, err := regexp.Compile("(?i)" + regexp.QuoteMeta(word))
+			if err != nil {
+				continue
+			}
+
+			line = re.ReplaceAllString(line, "[green]$0[-]")
+		}
+		var formattedLine = fmt.Sprintf("[blue:black][%d][-:-] %s", i, line)
 		page.view.AddItem(formattedLine, "", 0, nil)
 	}
 
