@@ -66,5 +66,31 @@ func (vm *ViewModel) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 		return nil
 	}
 
-	return event
+	return applyVimHack(event)
+}
+
+// Keyboard shortcut hack for Vim user. Emacs? What is that?
+func applyVimHack(ev *tcell.EventKey) *tcell.EventKey {
+	var modifiedKey tcell.Key = -1
+	if ev.Key() == tcell.KeyCtrlU || ev.Key() == tcell.KeyCtrlB {
+		modifiedKey = tcell.KeyPgUp
+	} else if ev.Key() == tcell.KeyCtrlD || ev.Key() == tcell.KeyCtrlF {
+		modifiedKey = tcell.KeyPgDn
+	} else if ev.Key() == tcell.KeyRune {
+		switch ev.Rune() {
+		case 'j':
+			modifiedKey = tcell.KeyDown
+		case 'k':
+			modifiedKey = tcell.KeyUp
+		case 'h':
+			modifiedKey = tcell.KeyPgUp
+		case 'l':
+			modifiedKey = tcell.KeyPgDn
+		}
+	}
+
+	if modifiedKey != -1 {
+		ev = tcell.NewEventKey(modifiedKey, ' ', tcell.ModNone)
+	}
+	return ev
 }
