@@ -8,7 +8,7 @@ import (
 	"github.com/rivo/tview"
 )
 
-const inputLabel = "input"
+const inputLabel = "Keywords:"
 
 type Page struct {
 	Grid      *tview.Grid
