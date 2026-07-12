@@ -1,7 +1,8 @@
 package list
 
 import (
-	. "copycat/utils/keys"
+	"copycat/views/list/events"
+	Mine "copycat/views/list/viewmodel"
 	Major "copycat/views/major/viewmodel"
 	"fmt"
 
@@ -10,18 +11,28 @@ import (
 )
 
 type Page struct {
-	view    *tview.List
-	majorVM *Major.ViewModel
+	view      *tview.List
+	majorVM   *Major.ViewModel
+	vm        *Mine.ViewModel
+	eventFlow chan events.Event
 }
 
 func BuildList(mainVM *Major.ViewModel) *Page {
 	var list = initView()
-	var page = new(Page{view: list, majorVM: mainVM})
+	var page = new(Page{
+		view:    list,
+		majorVM: mainVM,
+		vm:      Mine.NewViewModel(mainVM.Session),
+	})
 	page.renderList()
 
 	list.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
-		return page.HandleKey(event)
+		return page.vm.HandleKey(event)
 	})
+
+	page.eventFlow = page.vm.Subscribe()
+
+	go page.SubscribeEvents()
 
 	return page
 }
@@ -51,21 +62,18 @@ func (page *Page) renderList() {
 
 }
 
-func (page *Page) HandleKey(event *tcell.EventKey) *tcell.EventKey {
-	if IsEsc(event) {
-		if len(page.majorVM.Session.Filter) != 0 {
+func (page *Page) SubscribeEvents() {
+	for current := range page.eventFlow {
+		switch current.(type) {
+		case events.ShowListEvent:
 			page.majorVM.ShowList("")
-		} else {
+		case events.ShowQueryDialogEvent:
+			page.majorVM.ShowQueryDialog()
+		case events.ApplyResultEvent:
 			page.majorVM.ApplyResult("")
+		case events.SelectCurrentRowEvent:
+			var index = page.view.GetCurrentItem()
+			page.majorVM.Select(index)
 		}
-		return nil
-	} else if IsSlash(event) {
-		page.majorVM.ShowQueryDialog()
-		return nil
-	} else if IsEnter(event) {
-		var index = page.view.GetCurrentItem()
-		page.majorVM.Select(index)
-		return nil
 	}
-	return event
 }
