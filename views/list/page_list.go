@@ -11,13 +11,13 @@ import (
 )
 
 type Page struct {
-	View      *tview.List
-	ViewModel *Major.ViewModel
+	view    *tview.List
+	majorVM *Major.ViewModel
 }
 
 func BuildList(mainVM *Major.ViewModel) *Page {
 	var list = initView()
-	var page = new(Page{View: list, ViewModel: mainVM})
+	var page = new(Page{view: list, majorVM: mainVM})
 	page.renderList()
 
 	list.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
@@ -34,34 +34,38 @@ func initView() *tview.List {
 	return list
 }
 
+func (page *Page) GetView() tview.Primitive {
+	return page.view
+}
+
 func (page *Page) RefreshList() {
-	page.View.Clear()
+	page.view.Clear()
 	page.renderList()
 }
 
 func (page *Page) renderList() {
-	var lines = page.ViewModel.Session.Candidates
+	var lines = page.majorVM.Session.Candidates
 	for i, line := range lines {
 		var formattedLine = fmt.Sprintf("[red][%d][-] %s", i, line)
-		page.View.AddItem(formattedLine, "", 0, nil)
+		page.view.AddItem(formattedLine, "", 0, nil)
 	}
 
 }
 
 func (page *Page) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 	if IsEsc(event) {
-		if len(page.ViewModel.Session.Filter) != 0 {
-			page.ViewModel.ShowList("")
+		if len(page.majorVM.Session.Filter) != 0 {
+			page.majorVM.ShowList("")
 		} else {
-			page.ViewModel.Flow <- EndEvent{Result: ""}
+			page.majorVM.Flow <- EndEvent{Result: ""}
 		}
 		return nil
 	} else if IsSlash(event) {
-		page.ViewModel.Flow <- ShowQueryEvent{}
+		page.majorVM.Flow <- ShowQueryEvent{}
 		return nil
 	} else if IsEnter(event) {
-		var index = page.View.GetCurrentItem()
-		page.ViewModel.Select(index)
+		var index = page.view.GetCurrentItem()
+		page.majorVM.Select(index)
 		return nil
 	}
 	return event

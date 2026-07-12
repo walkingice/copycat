@@ -43,7 +43,7 @@ func (main *MainScreen) InitViews(app *tview.Application) {
 	var dialog = dialog.BuildQueryDialog(main.viewModel)
 
 	var pages = tview.NewPages()
-	pages.AddPage(listKey, list.View, true, true)
+	pages.AddPage(listKey, list.GetView(), true, true)
 	pages.AddPage(dialogKey, dialog.Grid, true, false)
 
 	main.pages = pages
