@@ -12,12 +12,7 @@ type ViewModel struct {
 }
 
 func NewViewModel() *ViewModel {
-	var session = new(SelectSession{
-		Input:          []string{},
-		Filter:         []string{},
-		Candidates:     []string{},
-		SelectedResult: "",
-	})
+	var session = NewSession()
 	return new(ViewModel{Session: session})
 }
 

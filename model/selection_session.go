@@ -7,9 +7,9 @@ type SelectSession struct {
 	SelectedResult string   // User selected string, the result
 }
 
-func NewSession(input []string) SelectSession {
-	return SelectSession{
-		Input:          input,
+func NewSession() *SelectSession {
+	return &SelectSession{
+		Input:          []string{},
 		Filter:         []string{},
 		Candidates:     []string{},
 		SelectedResult: "",

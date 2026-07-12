@@ -7,6 +7,6 @@ import (
 )
 
 func TestInitSession(t *testing.T) {
-	var session = NewSession([]string{"line1", "line2"})
-	assert.Equal(t, []string{"line1", "line2"}, session.Input)
+	var session = NewSession()
+	assert.Equal(t, []string{}, session.Input)
 }
