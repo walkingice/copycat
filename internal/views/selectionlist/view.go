@@ -2,6 +2,7 @@ package selectionlist
 
 import (
 	"copycat/internal/appstate"
+	"copycat/internal/custom"
 	"fmt"
 	"regexp"
 
@@ -9,8 +10,10 @@ import (
 	"github.com/rivo/tview"
 )
 
+const emptyListText = "Filtered list is empty, press <ESC>"
+
 type View struct {
-	list      *tview.List
+	list      *custom.List
 	ext       ExternalController
 	appState  *appstate.AppState
 	vm        *ViewModel
@@ -38,8 +41,9 @@ func New(ext ExternalController, state *appstate.AppState) *View {
 	return view
 }
 
-func initView() *tview.List {
-	var list = tview.NewList().ShowSecondaryText(false)
+func initView() *custom.List {
+	var list = custom.NewList(emptyListText)
+	list.ShowSecondaryText(false)
 	list.SetWrapAround(false)
 	list.SetBorder(true)
 
