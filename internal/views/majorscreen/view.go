@@ -3,8 +3,6 @@ package majorscreen
 import (
 	OS "copycat/internal/utils/os"
 	FilterDialog "copycat/internal/views/filterdialog"
-	"copycat/internal/views/majorscreen/events"
-	. "copycat/internal/views/majorscreen/viewmodel"
 	SelectionList "copycat/internal/views/selectionlist"
 
 	"github.com/rivo/tview"
@@ -15,7 +13,7 @@ const dialogKey = "query_dialog"
 
 type MainScreen struct {
 	viewModel  *ViewModel
-	eventFlow  chan events.Event
+	eventFlow  chan Event
 	pageList   *SelectionList.View
 	pageDialog *FilterDialog.View
 	pages      *tview.Pages
@@ -52,17 +50,17 @@ func (main *MainScreen) InitViews(app *tview.Application) {
 func (main *MainScreen) SubscribeEvents(app *tview.Application) {
 	for current := range main.eventFlow {
 		switch ev := current.(type) {
-		case events.ShowListEvent:
+		case ShowListEvent:
 			main.pageList.RefreshList()
 			main.pages.HidePage(dialogKey)
 			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
-		case events.ShowQueryEvent:
+		case ShowQueryEvent:
 			main.pageDialog.ClearInput()
 			main.pages.ShowPage(dialogKey)
 			var _, item = main.pages.GetFrontPage()
 			app.SetFocus(item)
-		case events.EndEvent:
+		case EndEvent:
 			if len(ev.Result) > 0 {
 				var err = OS.CopyToClipboard(ev.Result)
 				if err != nil {

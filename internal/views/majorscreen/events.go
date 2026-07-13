@@ -1,4 +1,4 @@
-package events
+package majorscreen
 
 type Event interface {
 	isEvent()

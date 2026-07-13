@@ -1,8 +1,7 @@
-package viewmodel
+package majorscreen
 
 import (
 	. "copycat/internal/appstate"
-	. "copycat/internal/views/majorscreen/events"
 	"strings"
 )
 

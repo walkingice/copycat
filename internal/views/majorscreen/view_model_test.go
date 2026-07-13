@@ -1,8 +1,7 @@
-package viewmodel
+package majorscreen
 
 import (
 	. "copycat/internal/utils/tests"
-	. "copycat/internal/views/majorscreen/events"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
