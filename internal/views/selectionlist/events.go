@@ -1,4 +1,4 @@
-package events
+package selectionlist
 
 type Event interface {
 	isListEvent()

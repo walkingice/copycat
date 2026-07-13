@@ -1,6 +1,6 @@
-package model
+package appstate
 
-type SelectSession struct {
+type AppState struct {
 	Input          []string // Strings from STDIN
 	Filter         []string // User input filter strings
 	Candidates     []string // Filtered strings
@@ -8,8 +8,8 @@ type SelectSession struct {
 	SelectedResult string   // User selected string, the result
 }
 
-func NewSession() *SelectSession {
-	return &SelectSession{
+func NewAppState() *AppState {
+	return &AppState{
 		Input:          []string{},
 		Filter:         []string{},
 		Candidates:     []string{},

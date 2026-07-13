@@ -1,9 +1,9 @@
 package main
 
 import (
-	"copycat/input"
-	OS "copycat/utils/os"
-	"copycat/views/major"
+	"copycat/internal/input"
+	OS "copycat/internal/utils/os"
+	"copycat/internal/views/majorscreen"
 	"fmt"
 	"os"
 
@@ -28,6 +28,6 @@ func main() {
 	}
 
 	var app = tview.NewApplication()
-	major.InitMainScreen(app, lines)
+	majorscreen.InitMainScreen(app, lines)
 	app.Run()
 }

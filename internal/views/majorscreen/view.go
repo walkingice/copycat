@@ -1,25 +1,23 @@
-package major
+package majorscreen
 
 import (
-	OS "copycat/utils/os"
-	"copycat/views/dialog"
-	PageDialog "copycat/views/dialog"
-	"copycat/views/list"
-	PageList "copycat/views/list"
-	"copycat/views/major/events"
-	. "copycat/views/major/viewmodel"
+	OS "copycat/internal/utils/os"
+	FilterDialog "copycat/internal/views/filterdialog"
+	"copycat/internal/views/majorscreen/events"
+	. "copycat/internal/views/majorscreen/viewmodel"
+	SelectionList "copycat/internal/views/selectionlist"
 
 	"github.com/rivo/tview"
 )
 
-const listKey = "list"
+const listKey = "selectionlist"
 const dialogKey = "query_dialog"
 
 type MainScreen struct {
 	viewModel  *ViewModel
 	eventFlow  chan events.Event
-	pageList   *PageList.Page
-	pageDialog *PageDialog.Page
+	pageList   *SelectionList.View
+	pageDialog *FilterDialog.View
 	pages      *tview.Pages
 }
 
@@ -38,12 +36,12 @@ func InitMainScreen(app *tview.Application, input []string) *MainScreen {
 }
 
 func (main *MainScreen) InitViews(app *tview.Application) {
-	var list = list.BuildList(main.viewModel)
-	var dialog = dialog.BuildQueryDialog(main.viewModel)
+	var list = SelectionList.New(main.viewModel)
+	var dialog = FilterDialog.New(main.viewModel)
 
 	var pages = tview.NewPages()
 	pages.AddPage(listKey, list.GetView(), true, true)
-	pages.AddPage(dialogKey, dialog.Grid, true, false)
+	pages.AddPage(dialogKey, dialog.GetView(), true, false)
 
 	main.pages = pages
 	main.pageList = list

@@ -1,71 +1,71 @@
-package viewmodel
+package selectionlist
 
 import (
-	. "copycat/utils/keys"
-	ListEvents "copycat/views/list/events"
+	. "copycat/internal/utils/keys"
+
+	Model "copycat/internal/appstate"
 
 	"github.com/gdamore/tcell/v2"
 )
-import Model "copycat/model"
 
 type ViewModel struct {
-	session *Model.SelectSession
-	flow    chan ListEvents.Event
+	appState *Model.AppState
+	flow     chan Event
 }
 
-func NewViewModel(session *Model.SelectSession) *ViewModel {
-	return new(ViewModel{session: session})
+func NewViewModel(appState *Model.AppState) *ViewModel {
+	return new(ViewModel{appState: appState})
 }
 
-func (vm *ViewModel) Subscribe() chan ListEvents.Event {
+func (vm *ViewModel) Subscribe() chan Event {
 	// only 1 flow is sufficient for our scenario
-	vm.flow = make(chan ListEvents.Event, 1)
+	vm.flow = make(chan Event, 1)
 	return vm.flow
 }
 
 func (vm *ViewModel) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 	if IsEsc(event) {
-		if vm.session.CursorMover >= 0 {
-			vm.session.CursorMover = -1
-			vm.flow <- ListEvents.UpdateCursorEvent{}
-		} else if len(vm.session.Filter) != 0 {
-			vm.flow <- ListEvents.ShowListEvent{}
+		if vm.appState.CursorMover >= 0 {
+			vm.appState.CursorMover = -1
+			vm.flow <- UpdateCursorEvent{}
+		} else if len(vm.appState.Filter) != 0 {
+			vm.flow <- ShowListEvent{}
 		} else {
-			vm.flow <- ListEvents.ApplyResultEvent{}
+			vm.flow <- ApplyResultEvent{}
 		}
 		return nil
 	} else if IsSlash(event) {
-		vm.session.CursorMover = -1
-		vm.flow <- ListEvents.ShowQueryDialogEvent{}
+		vm.appState.CursorMover = -1
+		vm.flow <- ShowQueryDialogEvent{}
 		return nil
 	} else if IsEnter(event) {
-		vm.flow <- ListEvents.SelectCurrentRowEvent{}
+		vm.flow <- SelectCurrentRowEvent{}
 		return nil
 	} else if IsNumber(event) {
-		var current = vm.session.CursorMover
+		var current = vm.appState.CursorMover
 		var input = int(event.Rune() - '0')
 		if current >= 0 {
-			vm.session.CursorMover = current*10 + input
+			vm.appState.CursorMover = current*10 + input
 		} else {
-			vm.session.CursorMover = input
+			vm.appState.CursorMover = input
 		}
-		vm.flow <- ListEvents.UpdateCursorEvent{}
+		vm.flow <- UpdateCursorEvent{}
 		return nil
 	} else if IsBackspace(event) {
-		var current = vm.session.CursorMover
+		var current = vm.appState.CursorMover
 		if current < 0 {
 			// might be -1, do nothing
 		} else if current < 10 {
 			// all cleared
-			vm.session.CursorMover = -1
-			vm.flow <- ListEvents.UpdateCursorEvent{}
+			vm.appState.CursorMover = -1
+			vm.flow <- UpdateCursorEvent{}
 		} else {
-			vm.session.CursorMover = current / 10
-			vm.flow <- ListEvents.UpdateCursorEvent{}
+			vm.appState.CursorMover = current / 10
+			vm.flow <- UpdateCursorEvent{}
 		}
 		return nil
 	} else if event.Key() == tcell.KeyRune && event.Rune() == 'q' {
-		vm.flow <- ListEvents.ApplyResultEvent{}
+		vm.flow <- ApplyResultEvent{}
 	}
 
 	return applyVimHack(event)

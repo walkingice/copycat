@@ -1,19 +1,19 @@
 package viewmodel
 
 import (
-	. "copycat/model"
-	. "copycat/views/major/events"
+	. "copycat/internal/appstate"
+	. "copycat/internal/views/majorscreen/events"
 	"strings"
 )
 
 type ViewModel struct {
-	Session *SelectSession
-	flow    chan Event
+	AppState *AppState
+	flow     chan Event
 }
 
 func NewViewModel() *ViewModel {
-	var session = NewSession()
-	return new(ViewModel{Session: session})
+	var state = NewAppState()
+	return new(ViewModel{AppState: state})
 }
 
 func (vm *ViewModel) Subscribe() chan Event {
@@ -23,26 +23,26 @@ func (vm *ViewModel) Subscribe() chan Event {
 }
 
 func (vm *ViewModel) Init(input []string) {
-	vm.Session.Input = make([]string, len(input))
-	copy(vm.Session.Input, input)
+	vm.AppState.Input = make([]string, len(input))
+	copy(vm.AppState.Input, input)
 
 	if len(input) == 0 {
 		vm.flow <- EndEvent{Result: ""}
 	} else if len(input) == 1 {
 		vm.flow <- EndEvent{Result: input[0]}
 	} else {
-		vm.Session.Candidates = make([]string, len(input))
-		copy(vm.Session.Candidates, input)
+		vm.AppState.Candidates = make([]string, len(input))
+		copy(vm.AppState.Candidates, input)
 		vm.flow <- ShowListEvent{}
 	}
 }
 
 func (vm *ViewModel) Select(index int) {
-	if index < 0 || index >= len(vm.Session.Candidates) {
+	if index < 0 || index >= len(vm.AppState.Candidates) {
 		vm.flow <- EndEvent{Result: ""}
 		return
 	}
-	var line = vm.Session.Candidates[index]
+	var line = vm.AppState.Candidates[index]
 	vm.ApplyResult(line)
 }
 
@@ -52,8 +52,8 @@ func (vm *ViewModel) ShowQueryDialog() {
 
 func (vm *ViewModel) ShowList(query string) {
 	lowerQuery := strings.ToLower(query)
-	vm.Session.Filter = strings.Fields(lowerQuery)
-	vm.Session.Candidates = filterStrings(vm.Session.Input, vm.Session.Filter)
+	vm.AppState.Filter = strings.Fields(lowerQuery)
+	vm.AppState.Candidates = filterStrings(vm.AppState.Input, vm.AppState.Filter)
 
 	vm.flow <- ShowListEvent{}
 }

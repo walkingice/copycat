@@ -1,8 +1,8 @@
 package viewmodel
 
 import (
-	. "copycat/utils/tests"
-	. "copycat/views/major/events"
+	. "copycat/internal/utils/tests"
+	. "copycat/internal/views/majorscreen/events"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -11,7 +11,7 @@ import (
 func TestNewViewModel(t *testing.T) {
 	var vm = NewViewModel()
 	assert.NotNil(t, vm)
-	assert.NotNil(t, vm.Session)
+	assert.NotNil(t, vm.AppState)
 }
 
 func TestSubscribe(t *testing.T) {
@@ -26,7 +26,7 @@ func TestViewModelInitWithEmptyInput(t *testing.T) {
 	var flow = vm.Subscribe()
 	vm.Init([]string{})
 
-	assert.Equal(t, []string{}, vm.Session.Input)
+	assert.Equal(t, []string{}, vm.AppState.Input)
 	WaitEvent(t, flow, func(event Event) {
 		assert.Equal(t, event, EndEvent{Result: ""})
 	})
@@ -37,7 +37,7 @@ func TestViewModelInitWithSingleLineInput(t *testing.T) {
 	var flow = vm.Subscribe()
 	vm.Init([]string{"single line"})
 
-	assert.Equal(t, []string{"single line"}, vm.Session.Input)
+	assert.Equal(t, []string{"single line"}, vm.AppState.Input)
 	WaitEvent(t, flow, func(event Event) {
 		assert.Equal(t, event, EndEvent{Result: "single line"})
 	})
@@ -48,10 +48,10 @@ func TestViewModelInitWithMultiLinesInput(t *testing.T) {
 	var flow = vm.Subscribe()
 	vm.Init([]string{"line 1", "line 2"})
 
-	assert.Equal(t, []string{"line 1", "line 2"}, vm.Session.Input)
+	assert.Equal(t, []string{"line 1", "line 2"}, vm.AppState.Input)
 	WaitEvent(t, flow, func(event Event) {
 		assert.Equal(t, event, ShowListEvent{})
-		assert.Equal(t, []string{"line 1", "line 2"}, vm.Session.Candidates)
+		assert.Equal(t, []string{"line 1", "line 2"}, vm.AppState.Candidates)
 	})
 }
 
@@ -109,22 +109,22 @@ func TestViewModelUpdateFilterStrings(t *testing.T) {
 	var vm = NewViewModel()
 	var flow = vm.Subscribe()
 
-	assert.Equal(t, []string{}, vm.Session.Filter)
+	assert.Equal(t, []string{}, vm.AppState.Filter)
 
 	vm.ShowList("")
-	assert.Equal(t, []string{}, vm.Session.Filter)
+	assert.Equal(t, []string{}, vm.AppState.Filter)
 	assert.NotNil(t, <-flow)
 
 	vm.ShowList("foo")
-	assert.Equal(t, []string{"foo"}, vm.Session.Filter)
+	assert.Equal(t, []string{"foo"}, vm.AppState.Filter)
 	assert.NotNil(t, <-flow)
 
 	vm.ShowList("Foo")
-	assert.Equal(t, []string{"foo"}, vm.Session.Filter)
+	assert.Equal(t, []string{"foo"}, vm.AppState.Filter)
 	assert.NotNil(t, <-flow)
 
 	vm.ShowList("foo Bar")
-	assert.Equal(t, []string{"foo", "bar"}, vm.Session.Filter)
+	assert.Equal(t, []string{"foo", "bar"}, vm.AppState.Filter)
 	assert.NotNil(t, <-flow)
 }
 
@@ -146,31 +146,31 @@ func TestViewModelUpdateCandidates(t *testing.T) {
 		"line 2 Bar",
 		"line 3 Bar foo",
 		"line 4",
-	}, vm.Session.Candidates)
+	}, vm.AppState.Candidates)
 	assert.NotNil(t, <-flow)
 
 	vm.ShowList("foo")
 	assert.Equal(t, []string{
 		"line 1 Foo",
 		"line 3 Bar foo",
-	}, vm.Session.Candidates)
+	}, vm.AppState.Candidates)
 	assert.NotNil(t, <-flow)
 
 	vm.ShowList("baR")
 	assert.Equal(t, []string{
 		"line 2 Bar",
 		"line 3 Bar foo",
-	}, vm.Session.Candidates)
+	}, vm.AppState.Candidates)
 	assert.NotNil(t, <-flow)
 
 	vm.ShowList("foo bar")
 	assert.Equal(t, []string{
 		"line 3 Bar foo",
-	}, vm.Session.Candidates)
+	}, vm.AppState.Candidates)
 	assert.NotNil(t, <-flow)
 
 	vm.ShowList("oops")
-	assert.Equal(t, []string{}, vm.Session.Candidates)
+	assert.Equal(t, []string{}, vm.AppState.Candidates)
 	assert.NotNil(t, <-flow)
 
 }
