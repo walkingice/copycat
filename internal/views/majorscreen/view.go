@@ -36,7 +36,7 @@ func InitMainScreen(app *tview.Application, input []string) *MainScreen {
 }
 
 func (main *MainScreen) InitViews(app *tview.Application) {
-	var list = SelectionList.New(main.viewModel)
+	var list = SelectionList.New(main.viewModel, main.viewModel.AppState)
 	var dialog = FilterDialog.New(main.viewModel)
 
 	var pages = tview.NewPages()

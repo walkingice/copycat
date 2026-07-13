@@ -2,7 +2,6 @@ package filterdialog
 
 import (
 	. "copycat/internal/utils/keys"
-	Major "copycat/internal/views/majorscreen/viewmodel"
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
@@ -11,14 +10,14 @@ import (
 const inputLabel = "Keywords:"
 
 type View struct {
-	grid   *tview.Grid
-	form   *tview.Form
-	mainVM *Major.ViewModel
+	grid *tview.Grid
+	form *tview.Form
+	ext  ExternalController
 }
 
-func New(mainVM *Major.ViewModel) *View {
+func New(ctrl ExternalController) *View {
 	var dialogLayout, form = initView()
-	var view = new(View{grid: dialogLayout, form: form, mainVM: mainVM})
+	var view = new(View{grid: dialogLayout, form: form, ext: ctrl})
 	dialogLayout.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
 		return view.HandleKey(event)
 	})
@@ -47,12 +46,12 @@ func (view *View) HandleKey(event *tcell.EventKey) *tcell.EventKey {
 		if len(input.GetText()) >= 1 {
 			input.SetText("")
 		} else {
-			view.mainVM.ShowList("")
+			view.ext.ShowList("")
 		}
 		return nil
 	} else if IsEnter(event) {
 		var input = view.getInputField()
-		view.mainVM.ShowList(input.GetText())
+		view.ext.ShowList(input.GetText())
 		return nil
 	}
 	return event

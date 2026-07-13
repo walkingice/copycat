@@ -1,7 +1,7 @@
 package selectionlist
 
 import (
-	Major "copycat/internal/views/mainscreen/viewmodel"
+	"copycat/internal/appstate"
 	"fmt"
 	"regexp"
 
@@ -11,17 +11,19 @@ import (
 
 type View struct {
 	list      *tview.List
-	majorVM   *Major.ViewModel
+	ext       ExternalController
+	appState  *appstate.AppState
 	vm        *ViewModel
 	eventFlow chan Event
 }
 
-func New(majorVM *Major.ViewModel) *View {
+func New(ext ExternalController, state *appstate.AppState) *View {
 	var list = initView()
 	var view = new(View{
-		list:    list,
-		majorVM: majorVM,
-		vm:      NewViewModel(majorVM.AppState),
+		list:     list,
+		ext:      ext,
+		appState: state,
+		vm:       NewViewModel(state),
 	})
 	view.renderList()
 
@@ -58,15 +60,15 @@ func (view *View) SubscribeEvents() {
 		switch current.(type) {
 		case ShowListEvent:
 			view.renderTitle()
-			view.majorVM.ShowList("")
+			view.ext.ShowList("")
 		case ShowQueryDialogEvent:
 			view.renderTitle()
-			view.majorVM.ShowQueryDialog()
+			view.ext.ShowQueryDialog()
 		case ApplyResultEvent:
-			view.majorVM.ApplyResult("")
+			view.ext.ApplyResult("")
 		case SelectCurrentRowEvent:
 			var index = view.list.GetCurrentItem()
-			view.majorVM.Select(index)
+			view.ext.Select(index)
 		case UpdateCursorEvent:
 			view.renderTitle()
 			view.moveCursor()
@@ -75,7 +77,7 @@ func (view *View) SubscribeEvents() {
 }
 
 func (view *View) renderTitle() {
-	var current = view.majorVM.AppState.CursorMover
+	var current = view.appState.CursorMover
 	if current == -1 {
 		view.list.SetTitle("")
 	} else {
@@ -84,9 +86,9 @@ func (view *View) renderTitle() {
 }
 
 func (view *View) renderList() {
-	var lines = view.majorVM.AppState.Candidates
+	var lines = view.appState.Candidates
 	for i, line := range lines {
-		for _, word := range view.majorVM.AppState.Filter {
+		for _, word := range view.appState.Filter {
 			if word == "" {
 				continue
 			}
@@ -104,7 +106,7 @@ func (view *View) renderList() {
 }
 
 func (view *View) moveCursor() {
-	var current = view.majorVM.AppState.CursorMover
+	var current = view.appState.CursorMover
 	if current != -1 {
 		view.list.SetCurrentItem(current)
 	}
