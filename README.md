@@ -25,6 +25,14 @@ $ cp ./copycat /path/to/your/local/bin/c
 $ cat SOMEFILE | c
 ```
 
+### Version
+
+```bash
+$ c --version
+```
+
+The version is defined in the `VERSION` file. Edit that file and rebuild to change it.
+
 ### Keybindings
 
 * `/`: Filter/search lines
